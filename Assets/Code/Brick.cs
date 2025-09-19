@@ -1,18 +1,21 @@
-﻿using ScriptableObjectColor;
+﻿using UnityEngine;
 using System.Collections;
-using System.Linq;
-using UnityEngine;
 
 namespace Code
 {
     public class Brick : MonoBehaviour
     {
-        [SerializeField] private float _health = 3.0f;
-        public Vector2 BrickSize => new Vector2(3.2f, 1.2f);
-
         [SerializeField] private MeshRenderer _meshRenderer;
+        [SerializeField] private float _health = 3.0f;
+        [SerializeField] private Renderer _renderer;
+        public Vector2 BrickSize => new Vector2(3.2f, 1.2f);
         private bool _isAlive = true;
-
+        public void ChangeAlfa(float newAlfa)
+        {
+            Color color = _renderer.material.color;
+            color.a = newAlfa;
+            _renderer.material.color = color;
+        }
         public void SetColor(Color color)
         {
             _meshRenderer.material.color = color;
@@ -28,6 +31,7 @@ namespace Code
 
             if (_health <= 0)
             {
+                //Die();
                 //StartCoroutine(Die());
                 //_isAlive = false;
                 //return false;
@@ -38,20 +42,21 @@ namespace Code
         }
 
 
-        //private IEnumerator Die()
-        //{
-        //    if (TryGetComponent(out Renderer renderer))
-        //    {
-        //        Color color = renderer.material.color;
-        //        for (float alpha = 1.0f; alpha >= 0.0f; alpha -= 0.1f)
-        //        {
-        //            color.a = alpha;
-        //            renderer.material.color = color;
-        //            yield return new WaitForSeconds(0.1f);
-        //        }
-        //    }
 
-        //    Destroy(gameObject);
-        //}
+        private IEnumerator Die()
+        {
+            if (TryGetComponent(out Renderer _renderer))
+            {
+                Color color = _renderer.material.color;
+                for (float alpha = 1.0f; alpha >= 0.0f; alpha -= 0.1f)
+                {
+                    color.a = alpha;
+                    _renderer.material.color = color;
+                    yield return new WaitForSeconds(0.1f);
+                }
+            }
+
+            Destroy(gameObject);
+        }
     }
 }

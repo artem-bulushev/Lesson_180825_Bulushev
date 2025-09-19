@@ -118,5 +118,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e54d6d666bd042678d89f56a98d5913a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brick
-  _health: 2
   _meshRenderer: {fileID: 8148885401494033637}
+  _health: 2
+  _renderer: {fileID: 8148885401494033637}
